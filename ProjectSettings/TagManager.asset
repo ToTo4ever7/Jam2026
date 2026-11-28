@@ -7,6 +7,8 @@ TagManager:
   - Floor
   - Debbie
   - KillsYou
+  - Points
+  - GivesLife
   layers:
   - Default
   - TransparentFX
