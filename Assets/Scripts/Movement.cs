@@ -8,6 +8,8 @@ public class Movement : MonoBehaviour
     public int actualLifes;
     bool collisionLifeDown;
     bool collisionLifeUp;
+    public bool collisionPointsUp;
+    public bool collisionPointsDown;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -74,6 +76,22 @@ public class Movement : MonoBehaviour
         {
             collisionLifeUp = false;
         }   
+        if (collision.gameObject.CompareTag("Points"))
+        {
+            collisionPointsUp = true;
+        }
+        else
+        {
+            collisionPointsUp = false;
+        }
+        if (collision.gameObject.CompareTag("PointsDown"))
+        {
+            collisionPointsDown = true;
+        }
+        else
+        {
+            collisionPointsDown = false;
+        }
         
     }
 
