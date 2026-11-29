@@ -9,6 +9,7 @@ TagManager:
   - KillsYou
   - Points
   - GivesLife
+  - PointsDown
   layers:
   - Default
   - TransparentFX

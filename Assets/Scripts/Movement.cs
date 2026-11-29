@@ -6,8 +6,8 @@ public class Movement : MonoBehaviour
     public float speed = 5f;
     public int maxLifes = 3;
     public int actualLifes;
-    bool collisionBadThing;
-    bool collisionLifeThing;
+    bool collisionLifeDown;
+    bool collisionLifeUp;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,14 +25,14 @@ public class Movement : MonoBehaviour
         {
             transform.Translate(speed * Time.deltaTime, 0, 0);
         }
-        if (collisionBadThing)
+        if (collisionLifeDown)
         {
-            collisionBadThing = false;
+            collisionLifeDown = false;
             LoseLife(1);
         }
-        if (collisionLifeThing)
+        if (collisionLifeUp)
         {
-            collisionLifeThing = false;
+            collisionLifeUp = false;
             GetLife(1);
         }
         if (actualLifes <= 0)
@@ -60,20 +60,21 @@ public class Movement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("KillsYou"))
         {
-            collisionBadThing = true;
+            collisionLifeDown = true;
         }
         else
         {
-            collisionBadThing = false;
+            collisionLifeDown = false;
         }
         if (collision.gameObject.CompareTag("GivesLife"))
         {
-            collisionLifeThing = true;
+            collisionLifeUp = true;        
         }
         else
         {
-            collisionLifeThing = false;
-        }
+            collisionLifeUp = false;
+        }   
+        
     }
 
 }
